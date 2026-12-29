@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Экран авторизации -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-card">
+            <h1>Support Manager</h1>
+            <p>Войдите через Discord, чтобы продолжить</p>
+            <button id="discord-login" class="discord-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+                </svg>
+                Войти через Discord
+            </button>
+        </div>
+    </div>
+
+    <!-- Основной интерфейс -->
+    <div id="app" class="app hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>SM</h2>
+                <div class="user-info">
+                    <img id="user-avatar" src="" alt="">
+                    <span id="user-name"></span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-item active" data-tab="supports">
+                    <span>🛠</span> Саппорты мастеров
+                </a>
+                <a href="#" class="nav-item" data-tab="vkachki">
+                    <span>📈</span> Вкачки
+                </a>
+                <a href="#" class="nav-item" data-tab="reattest">
+                    <span>🔄</span> Переаттестации
+                </a>
+                <a href="#" class="nav-item" data-tab="meetings">
+                    <span>📝</span> Собрания
+                </a>
+                <a href="#" class="nav-item" data-tab="interview-support">
+                    <span>💬</span> Собесед. на саппорта
+                </a>
+                <a href="#" class="nav-item" data-tab="interview-master">
+                    <span>💬</span> Собесед. на мастера
+                </a>
+                <a href="#" class="nav-item" data-tab="access">
+                    <span>🔐</span> Управление доступом
+                </a>
+            </nav>
+            <button id="logout-btn" class="logout-btn">Выйти</button>
+        </aside>
+
+        <main class="main">
+            <!-- Вкладка: Саппорты мастеров -->
+            <section id="tab-supports" class="tab-content active">
+                <h1>Саппорты мастеров</h1>
+                <div class="sub-tabs" id="supports-subtabs"></div>
+                <div id="supports-content" class="sub-content"></div>
+            </section>
+
+            <!-- Вкладка: Вкачки -->
+            <section id="tab-vkachki" class="tab-content">
+                <h1>Вкачки</h1>
+                <div class="sub-tabs" id="vkachki-subtabs"></div>
+                <div id="vkachki-content" class="sub-content"></div>
+            </section>
+
+            <!-- Вкладка: Переаттестации -->
+            <section id="tab-reattest" class="tab-content">
+                <h1>Переаттестации</h1>
+                <div class="sub-tabs" id="reattest-subtabs"></div>
+                <div id="reattest-content" class="sub-content"></div>
+            </section>
+
+            <!-- Вкладка: Собрания -->
+            <section id="tab-meetings" class="tab-content">
+                <h1>Собрания</h1>
+                <div class="notes-toolbar">
+                    <button class="btn-primary" onclick="openNoteModal('meetings')">+ Новая заметка</button>
+                </div>
+                <div id="meetings-list" class="notes-list"></div>
+            </section>
+
+            <!-- Вкладка: Собеседования на саппорта -->
+            <section id="tab-interview-support" class="tab-content">
+                <h1>Заметки собеседований на саппорта</h1>
+                <div class="notes-toolbar">
+                    <button class="btn-primary" onclick="openNoteModal('interview-support')">+ Новая заметка</button>
+                </div>
+                <div id="interview-support-list" class="notes-list"></div>
+            </section>
+
+            <!-- Вкладка: Собеседования на мастера -->
+            <section id="tab-interview-master" class="tab-content">
+                <h1>Заметки собеседований на мастера</h1>
+                <div class="notes-toolbar">
+                    <button class="btn-primary" onclick="openNoteModal('interview-master')">+ Новая заметка</button>
+                </div>
+                <div id="interview-master-list" class="notes-list"></div>
+            </section>
+
+            <!-- Вкладка: Управление доступом -->
+            <section id="tab-access" class="tab-content">
+                <h1>Управление доступом</h1>
+                <div class="access-section">
+                    <h2>Пользователи с доступом</h2>
+                    <div id="access-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальное окно заметки -->
+    <div id="note-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Заметка</h2>
+                <button class="modal-close" onclick="closeNoteModal()">×</button>
+            </div>
+            <form id="note-form">
+                <input type="hidden" id="note-id">
+                <input type="hidden" id="note-type">
+                <label>
+                    Заголовок
+                    <input type="text" id="note-title" required>
+                </label>
+                <label>
+                    Текст
+                    <textarea id="note-text" rows="8" required></textarea>
+                </label>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeNoteModal()">Отмена</button>
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления саппорта/мастера -->
+    <div id="entity-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="entity-modal-title"></h2>
+                <button class="modal-close" onclick="closeEntityModal()">×</button>
+            </div>
+            <form id="entity-form">
+                <label>
+                    Ник
+                    <input type="text" id="entity-name" required>
+                </label>
+                <label>
+                    Дата принятия (для вкачек)
+                    <input type="date" id="entity-accepted-date">
+                </label>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEntityModal()">Отмена</button>
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
